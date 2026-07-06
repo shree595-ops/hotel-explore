@@ -1,0 +1,599 @@
+/* ---------------------------------------------
+   Design tokens
+--------------------------------------------- */
+:root {
+  --ink: #14213d;
+  --ink-soft: #2c3a5c;
+  --ivory: #f7f3ea;
+  --paper: #fffdf8;
+  --gold: #d9a441;
+  --gold-dark: #b8842a;
+  --maroon: #7a2e2e;
+  --sage: #3f6659;
+  --line: #e3dcc9;
+  --shadow: 0 12px 30px -18px rgba(20, 33, 61, 0.35);
+
+  --font-display: 'Fraunces', serif;
+  --font-body: 'Manrope', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+body {
+  background: var(--ivory);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold-dark);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* ---------------------------------------------
+   Navbar
+--------------------------------------------- */
+.navbar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  padding: 2rem clamp(1.25rem, 4vw, 3rem) 1.25rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.navbar__mark {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.navbar__mark-glyph {
+  font-size: 1.4rem;
+  color: var(--gold-dark);
+}
+
+.navbar__mark-text {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.navbar__tagline {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+  letter-spacing: 0.02em;
+}
+
+/* ---------------------------------------------
+   Main layout
+--------------------------------------------- */
+.app__main {
+  flex: 1;
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 2rem clamp(1.25rem, 4vw, 3rem) 3rem;
+}
+
+.app__controls {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.app__results-meta {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  margin-bottom: 1rem;
+  min-height: 1.2em;
+}
+
+/* ---------------------------------------------
+   Search bar
+--------------------------------------------- */
+.search-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 0.75rem 1rem;
+  box-shadow: var(--shadow);
+}
+
+.search-bar__icon {
+  color: var(--ink-soft);
+  flex-shrink: 0;
+}
+
+.search-bar__input {
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  width: 100%;
+  color: var(--ink);
+}
+
+.search-bar__input::placeholder {
+  color: #9a9484;
+}
+
+/* ---------------------------------------------
+   Filter panel
+--------------------------------------------- */
+.filter-panel {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 0.75rem;
+  align-items: end;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 1rem;
+}
+
+.filter-panel__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.filter-panel__field label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-soft);
+  font-weight: 700;
+}
+
+.filter-panel__field select,
+.filter-panel__field input {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 0.5rem 0.6rem;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  background: var(--ivory);
+  color: var(--ink);
+}
+
+.filter-panel__reset {
+  background: transparent;
+  border: 1px solid var(--maroon);
+  color: var(--maroon);
+  border-radius: 6px;
+  padding: 0.55rem 0.9rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  height: fit-content;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.filter-panel__reset:hover {
+  background: var(--maroon);
+  color: var(--paper);
+}
+
+/* ---------------------------------------------
+   Hotel grid + card (boarding-pass motif)
+--------------------------------------------- */
+.hotel-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+.hotel-card {
+  background: var(--paper);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--line);
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.hotel-card:hover,
+.hotel-card:focus-within {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 34px -16px rgba(20, 33, 61, 0.45);
+}
+
+.hotel-card__image-wrap {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+
+.hotel-card__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hotel-card__rating {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  background: var(--ink);
+  color: var(--gold);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 999px;
+}
+
+/* the ticket perforation, styled as a dashed row of punched holes */
+.hotel-card__perforation {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 0.4rem;
+  background: var(--paper);
+  position: relative;
+}
+
+.hotel-card__perforation::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  border-top: 1.5px dashed var(--line);
+}
+
+.hotel-card__perforation span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ivory);
+  box-shadow: inset 0 0 0 1px var(--line);
+  margin: -4px 0;
+  z-index: 1;
+}
+
+.hotel-card__body {
+  padding: 0.9rem 1.1rem 0.4rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.hotel-card__heading h3 {
+  margin: 0 0 0.15rem;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.hotel-card__location {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+}
+
+.hotel-card__stub {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-top: 1px solid var(--line);
+  padding-top: 0.5rem;
+}
+
+.hotel-card__stub-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-soft);
+}
+
+.hotel-card__price {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--maroon);
+}
+
+.hotel-card__cta {
+  margin: 0.7rem 1.1rem 1.1rem;
+  background: var(--ink);
+  color: var(--ivory);
+  border: none;
+  border-radius: 7px;
+  padding: 0.6rem;
+  font-weight: 600;
+  font-size: 0.85rem;
+  transition: background 0.15s ease;
+}
+
+.hotel-card__cta:hover {
+  background: var(--gold-dark);
+}
+
+/* ---------------------------------------------
+   Status states
+--------------------------------------------- */
+.status-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 4rem 1rem;
+  text-align: center;
+  color: var(--ink-soft);
+}
+
+.status-state button {
+  background: var(--ink);
+  color: var(--ivory);
+  border: none;
+  border-radius: 7px;
+  padding: 0.55rem 1.1rem;
+  font-weight: 600;
+}
+
+.status-state__spinner {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 3px solid var(--line);
+  border-top-color: var(--gold-dark);
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.status-state--error p {
+  color: var(--maroon);
+}
+
+/* ---------------------------------------------
+   Pagination
+--------------------------------------------- */
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  margin-top: 2.5rem;
+}
+
+.pagination button {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 0.5rem 1rem;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.pagination button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.pagination__status {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+
+/* ---------------------------------------------
+   Modal
+--------------------------------------------- */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 33, 61, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  z-index: 50;
+}
+
+.modal {
+  background: var(--paper);
+  border-radius: 16px;
+  max-width: 880px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.5);
+}
+
+.modal__close {
+  position: absolute;
+  top: 0.8rem;
+  right: 0.8rem;
+  background: var(--ink);
+  color: var(--ivory);
+  border: none;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  font-size: 0.9rem;
+  z-index: 2;
+}
+
+.modal__gallery img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+}
+
+.modal__thumbs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.35rem;
+  padding: 0.5rem;
+}
+
+.modal__thumb {
+  border: 2px solid transparent;
+  border-radius: 5px;
+  padding: 0;
+  overflow: hidden;
+  background: none;
+}
+
+.modal__thumb.is-active {
+  border-color: var(--gold-dark);
+}
+
+.modal__thumb img {
+  width: 100%;
+  height: 48px;
+  object-fit: cover;
+  display: block;
+}
+
+.modal__content {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.modal__heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.modal__heading h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+}
+
+.modal__rating {
+  font-family: var(--font-mono);
+  background: var(--ink);
+  color: var(--gold);
+  padding: 0.25rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.modal__location {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+.modal__description {
+  margin: 0;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
+.modal__footer {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  padding-top: 1rem;
+}
+
+.modal__price-label {
+  display: block;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  letter-spacing: 0.05em;
+}
+
+.modal__price {
+  font-family: var(--font-mono);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--maroon);
+}
+
+.modal__book-btn {
+  background: var(--sage);
+  color: var(--paper);
+  border: none;
+  border-radius: 7px;
+  padding: 0.7rem 1.2rem;
+  font-weight: 700;
+}
+
+/* ---------------------------------------------
+   Footer
+--------------------------------------------- */
+.app__footer {
+  text-align: center;
+  padding: 1.25rem;
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+  border-top: 1px solid var(--line);
+}
+
+/* ---------------------------------------------
+   Responsive
+--------------------------------------------- */
+@media (max-width: 720px) {
+  .modal {
+    grid-template-columns: 1fr;
+  }
+
+  .modal__gallery img {
+    height: 200px;
+  }
+}
+
+@media (max-width: 480px) {
+  .filter-panel {
+    grid-template-columns: 1fr 1fr;
+  }
+}
